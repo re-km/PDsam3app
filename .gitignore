@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Cache files
+.mask_cache.json
+
+# Temporary files
+temp_sam3/
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Hugging Face
+.cache/

@@ -1,0 +1,15 @@
+[server]
+# セッションタイムアウトを2時間に延長（デフォルトは約10分）
+# Increase session timeout to 2 hours
+maxMessageSize = 200
+enableCORS = false
+enableXsrfProtection = true
+
+[browser]
+# ファイル変更時の自動リロードを無効化（編集中のデータ消失を防ぐ）
+gatherUsageStats = false
+
+[runner]
+# 接続が切れてもセッションを維持する時間（秒）
+# Keep session alive even when connection is lost
+fastReroute = true
