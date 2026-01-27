@@ -260,8 +260,16 @@ class SAM3Handler:
                 all_masks.append(combined_prompt_mask)
             
             if not all_masks:
-                print("No masks generated for any prompt.")
-                return None
+                print("No masks generated for any prompt. Generating white (all-keep) mask.")
+                # 検出対象がない場合は、全面白（255）のマスクを生成
+                # 白 = すべて保持、マスクアウトする対象なし
+                white_mask = np.ones((image.height, image.width), dtype=np.uint8) * 255
+                return {
+                    "original": image,
+                    "mask": Image.fromarray(white_mask),
+                    "binary_mask": np.ones((image.height, image.width), dtype=bool),
+                    "no_detection": True  # 検出なしフラグ
+                }
             
             # Combine masks from all prompts
             final_mask = np.any(all_masks, axis=0)

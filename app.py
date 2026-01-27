@@ -115,6 +115,10 @@ def main():
         prompts.append("foot")
     if st.sidebar.checkbox("Leg (脚)", value=False, help="脚全体を検出します"):
         prompts.append("leg")
+    if st.sidebar.checkbox("Face (顔)", value=True, help="顔を検出します"):
+        prompts.append("face")
+    if st.sidebar.checkbox("Head (頭)", value=True, help="頭部全体を検出します"):
+        prompts.append("head")
     
     # Accessories (to include belongings in person mask)
     st.sidebar.markdown("**持ち物・アクセサリー**")
